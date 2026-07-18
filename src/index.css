@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #080d16;
+  --color-surface: #0f1724;
+  --color-surface2: #1a2535;
+  --color-border: #1e3050;
+  --color-border2: #243860;
+  --color-green: #00d4aa;
+  --color-blue: #0088ff;
+  --color-orange: #ff6b35;
+  --color-red: #ff4050;
+  --color-purple: #9d6aff;
+  --color-yellow: #ffb340;
+  --color-text: #dde8f5;
+  --color-muted: #6a8aaa;
+  --color-dim: #334a66;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+  font-family: 'IBM Plex Mono', monospace !important;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #080d16;
+  color: #dde8f5;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 212, 170, 0.012) 2px,
+    rgba(0, 212, 170, 0.012) 4px
+  );
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #1e3050; }
+::-webkit-scrollbar-thumb { background: #243860; }
+::-webkit-scrollbar-thumb:hover { background: #334a66; }
+
+/* Custom select arrow */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236a8aaa' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px !important;
+}
+
+/* Input base styles */
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  background-color: #1a2535;
+  border: 1px solid #1e3050;
+  color: #dde8f5;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #00d4aa;
+  box-shadow: 0 0 0 2px rgba(0, 212, 170, 0.2);
+}
+
+/* Number input spinner removal */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Blinking cursor animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.blink { animation: blink 1s step-end infinite; }
+
+/* Shake animation for invalid inputs */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.shake { animation: shake 0.3s ease; }
+
+/* Count-up number */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bar animation */
+.bar-animated {
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Print styles */
+@media print {
+  body::before { display: none; }
+  body { background: white; color: black; }
+  .sidebar { display: none !important; }
+  .no-print { display: none !important; }
+  * { color: black !important; background: white !important; }
+  .print-section { display: block !important; page-break-inside: avoid; }
+}
